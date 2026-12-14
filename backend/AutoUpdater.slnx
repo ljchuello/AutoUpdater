@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Agent/Agent.csproj" Id="dae3f2f3-a9a3-4574-bfc1-08f349323542" />
+  <Project Path="Contracts/Contracts.csproj" Id="6cade949-9152-4ad2-a541-826efe51d075" />
+  <Project Path="Core/Core.csproj" Id="074c6c5e-bfb3-4c04-b202-a7b2e776f070" />
+</Solution>
