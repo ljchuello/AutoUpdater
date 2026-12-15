@@ -1,3 +1,5 @@
+using Core.DataCloud.Herramientas;
+using Microsoft.EntityFrameworkCore;
 
 namespace Core
 {
@@ -13,7 +15,16 @@ namespace Core
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
+            builder.Services.AddDbContext<AutoUpdateDbContext>(options =>
+                options.UseSqlite($"Data Source={Conexion.Ubicacion()};"));
+
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<AutoUpdateDbContext>();
+                db.Database.Migrate();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
